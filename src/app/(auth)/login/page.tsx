@@ -54,8 +54,7 @@ export default function LoginPage() {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Invalid 2FA code');
 
-        router.push('/');
-        router.refresh();
+        window.location.href = '/';
         return;
       }
 
@@ -75,8 +74,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.push('/');
-      router.refresh();
+      window.location.href = '/';
     } catch (err: any) {
       setError(err.message);
       setLoading(false);
@@ -184,13 +182,13 @@ export default function LoginPage() {
 
             {/* Top ASF Official Crest Logo */}
             <Box sx={{ position: 'relative', zIndex: 1, mb: 4 }}>
-              <AsfLogo size={56} showText={true} light={true} />
+              <AsfLogo size={56} showText={true} light={true} subtitle="Procurement Branch Headquarters ASF" />
             </Box>
 
             {/* Middle Feature Bullet Checklist */}
             <Box sx={{ position: 'relative', zIndex: 1, my: 2 }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 2, color: '#ffffff', textShadow: '0 1px 3px rgba(0,0,0,0.5)' }}>
-                Please login to manage:
+                System Characteristics:
               </Typography>
 
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, pl: 0.5 }}>
@@ -224,7 +222,7 @@ export default function LoginPage() {
                   sx={{ display: 'flex', alignItems: 'center', gap: 1, textDecoration: 'none' }}
                 >
                   <PhoneIcon sx={{ fontSize: '0.9rem', color: '#f39c12' }} />
-                  <Typography variant="caption" sx={{ color: '#ffffff', fontWeight: 800 }}>021- 99242583</Typography>
+                  <Typography variant="caption" sx={{ color: '#ffffff', fontWeight: 800 }}>021-99242583</Typography>
                 </Box>
                 <Box
                   component="a"
@@ -365,7 +363,7 @@ export default function LoginPage() {
                   size="small"
                   startIcon={<HelpOutlineIcon fontSize="small" />}
                   sx={{ color: '#56615b', fontSize: '0.75rem', textTransform: 'none' }}
-                  onClick={() => alert('ASF IMS Support Helpline: 021- 99242583 | Email: ddproc@asf.gov.pk')}
+                  onClick={() => alert('ASF IMS Support Helpline: 021-99242583 | Email: ddproc@asf.gov.pk')}
                 >
                   Help & Support
                 </Button>

@@ -21,6 +21,7 @@ import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import CategoryIcon from '@mui/icons-material/Category';
 import LocationCityIcon from '@mui/icons-material/LocationCity';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 
@@ -114,10 +115,11 @@ export default function Sidebar({ userRole = 'STORE_CLERK' }: SidebarProps) {
     { label: 'Overview', href: '/', icon: HomeIcon, isActive: pathname === '/' },
     { label: 'Administration', href: '/hq-consolidation', icon: AccountBalanceIcon, isActive: pathname === '/hq-consolidation' },
     { label: 'Stations', href: '/demands', icon: LocationOnIcon, isActive: pathname === '/demands' },
-    { label: 'Reports', href: '/distributions', icon: DescriptionIcon, isActive: pathname === '/distributions' },
+    { label: 'Reports', href: '/reports', icon: DescriptionIcon, isActive: pathname === '/reports' },
   ];
 
   const secondaryLinks = [
+    { label: 'Stock Distributions', href: '/distributions', icon: LocalShippingIcon, isActive: pathname === '/distributions' },
     { label: 'Kit Item Catalog', href: '/catalog', icon: CategoryIcon, isActive: pathname === '/catalog' },
     { label: 'Station Manpower', href: '/manpower', icon: LocationCityIcon, isActive: pathname === '/manpower' },
     { label: 'User Security', href: '/users', icon: AdminPanelSettingsIcon, isActive: pathname === '/users' },
@@ -158,15 +160,15 @@ export default function Sidebar({ userRole = 'STORE_CLERK' }: SidebarProps) {
                 gap: 1.5,
                 px: 1.8,
                 py: 1.1,
-                borderRadius: '6px',
+                borderRadius: 0,
                 textDecoration: 'none',
-                bgcolor: active ? '#2563eb' : 'transparent', // Royal blue active button matching mockup
+                bgcolor: active ? '#1e5631' : 'transparent',
                 color: '#ffffff',
                 fontWeight: active ? 800 : 600,
                 fontSize: '0.88rem',
                 transition: 'all 0.15s ease',
                 '&:hover': {
-                  bgcolor: active ? '#2563eb' : 'rgba(255, 255, 255, 0.08)',
+                  bgcolor: active ? '#1e5631' : 'rgba(255, 255, 255, 0.08)',
                 },
               }}
             >
@@ -265,7 +267,7 @@ export default function Sidebar({ userRole = 'STORE_CLERK' }: SidebarProps) {
               sx={{
                 bgcolor: '#ffffff',
                 color: '#191c1a',
-                borderRadius: '4px',
+                borderRadius: 0,
                 fontSize: '0.8rem',
                 fontWeight: 700,
                 height: 36,
@@ -295,7 +297,7 @@ export default function Sidebar({ userRole = 'STORE_CLERK' }: SidebarProps) {
               sx={{
                 bgcolor: '#ffffff',
                 color: '#191c1a',
-                borderRadius: '4px',
+                borderRadius: 0,
                 fontSize: '0.8rem',
                 fontWeight: 700,
                 height: 36,
@@ -327,7 +329,7 @@ export default function Sidebar({ userRole = 'STORE_CLERK' }: SidebarProps) {
               sx={{
                 bgcolor: '#ffffff',
                 color: '#191c1a',
-                borderRadius: '4px',
+                borderRadius: 0,
                 fontSize: '0.8rem',
                 fontWeight: 700,
                 height: 36,
@@ -353,15 +355,15 @@ export default function Sidebar({ userRole = 'STORE_CLERK' }: SidebarProps) {
           onClick={handleApply}
           sx={{
             mt: 0.5,
-            bgcolor: '#2563eb', // Royal Blue button matching mockup
+            bgcolor: '#1e5631',
             color: '#ffffff',
             fontWeight: 800,
             fontSize: '0.88rem',
             textTransform: 'none',
             py: 1,
-            borderRadius: '4px',
-            boxShadow: '0 2px 8px rgba(37, 99, 235, 0.4)',
-            '&:hover': { bgcolor: '#1d4ed8' },
+            borderRadius: 0,
+            boxShadow: '0 2px 8px rgba(30, 86, 49, 0.4)',
+            '&:hover': { bgcolor: '#1b4d2e' },
           }}
         >
           Apply

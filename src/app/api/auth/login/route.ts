@@ -11,8 +11,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Username and password are required' }, { status: 400 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { username },
+    const cleanUsername = String(username).trim();
+    const cleanPassword = String(password).trim();
+
+    // Support case-insensitive username matching as well as official email login
+    const user = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { username: cleanUsername },
+          { username: cleanUsername.toLowerCase() },
+          { email: cleanUsername.toLowerCase() },
+        ],
+      },
       include: { station: true },
     });
 
@@ -20,7 +30,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid credentials or inactive account' }, { status: 401 });
     }
 
-    const isMatch = await bcrypt.compare(password, user.passwordHash);
+    const isMatch = await bcrypt.compare(cleanPassword, user.passwordHash);
     if (!isMatch) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }

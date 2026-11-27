@@ -272,6 +272,14 @@ export async function GET(request: Request) {
     });
 
     const topDeficientStations = Object.values(stationDeficiencyMap)
+      .filter((st) => {
+        if (administrationFilter !== 'ALL' && st.admin !== administrationFilter) return false;
+        if (stationIdFilter !== 'ALL') {
+          const matchStation = allStations.find((s) => s.id === stationIdFilter);
+          if (matchStation && matchStation.code !== st.stationCode) return false;
+        }
+        return true;
+      })
       .map((st) => {
         const deficiency = Math.max(0, st.demand - st.fulfilled);
         return {
@@ -284,6 +292,34 @@ export async function GET(request: Request) {
       })
       .sort((a, b) => b.deficiency - a.deficiency)
       .slice(0, 5);
+
+    // ─────────────────────────────────────────────────────────────
+    // 5b. ALL STATION METRICS (FOR STATION-LEVEL DRILL DOWN & CHARTS)
+    // ─────────────────────────────────────────────────────────────
+    const stationMetrics = Object.values(stationDeficiencyMap)
+      .filter((st) => {
+        if (administrationFilter !== 'ALL' && st.admin !== administrationFilter) return false;
+        if (stationIdFilter !== 'ALL') {
+          const matchStation = allStations.find((s) => s.id === stationIdFilter);
+          if (matchStation && matchStation.code !== st.stationCode) return false;
+        }
+        return true;
+      })
+      .map((st) => {
+        const deficiency = Math.max(0, st.demand - st.fulfilled);
+        const matchStation = allStations.find((s) => s.code === st.stationCode);
+        return {
+          stationId: matchStation?.id || st.stationCode,
+          stationCode: st.stationCode,
+          stationName: st.stationName,
+          administration: st.admin,
+          demand: st.demand,
+          availableStock: st.fulfilled,
+          deficiency,
+        };
+      })
+      .sort((a, b) => b.demand - a.demand)
+      .slice(0, 12); // Up to 12 stations for clear chart readability
 
     // ─────────────────────────────────────────────────────────────
     // 6. DEMAND VS STOCK TREND (LAST 6 MONTHS) FROM REAL DB TIMESTAMPS
@@ -390,6 +426,7 @@ export async function GET(request: Request) {
         stationName: user.stationId ? allStations.find((s) => s.id === user.stationId)?.name || null : null,
       },
       administrationMetrics,
+      stationMetrics,
       stockStatus,
       topDeficientStations,
       monthlyTrend,
